@@ -1,0 +1,35 @@
+{
+  "name": "لوحة-تحكم-أمان-إضافات-node.js-الأصلية",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start:server": "node server/index.cjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite preview --port $PORT --host 0.0.0.0",
+    "heroku-postbuild": "npm run build",
+    "start:dev:win": "powershell -ExecutionPolicy Bypass -File start.ps1",
+    "start:dev:unix": "./start.sh",
+    "start:dev": "node -e \"const os=require('os');const cp=require('child_process'); if(os.platform()==='win32'){cp.spawnSync('powershell',['-ExecutionPolicy','Bypass','-File','start.ps1'],{stdio:'inherit'});} else {cp.spawnSync('./start.sh',{stdio:'inherit'});} \""
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^4.29.0",
+    "axios": "^1.6.2",
+    "file-saver": "^2.0.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-dropzone": "^14.2.3",
+    "socket.io-client": "^4.7.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
